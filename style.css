@@ -124,3 +124,4 @@ form .btn{margin-top:.8rem}
 .copy{background:#0f1847;color:#aab1d4}
 @media(min-width:760px){.foot{grid-template-columns:1fr 1.3fr;gap:3rem;padding:3.5rem 2.5rem}}
 @media(min-width:1100px){.foot{padding-left:max(2.5rem,calc((100vw - 1100px)/2));padding-right:max(2.5rem,calc((100vw - 1100px)/2))}}
+.unit small{font-weight:400;color:var(--muted)}

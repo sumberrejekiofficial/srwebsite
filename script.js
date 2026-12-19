@@ -1,6 +1,6 @@
 // ===== Pengaturan (ubah di sini) =====
 var WA_ADMIN = "6281333877377";
-var ARMADA = ["Avanza", "Innova", "Hiace", "Elf", "Medium Bus", "Big Bus"];
+var ARMADA = [["Avanza", "5 seat"], ["Innova", "7 seat"], ["Hiace", "14 seat"], ["Elf", "15 seat"], ["Medium Bus", "33/35 seat"], ["Big Bus", "50/60 seat"]];
 // Nama file foto armada: images/armada/avanza.jpg, innova.jpg, hiace.jpg, elf.jpg, medium-bus.jpg, big-bus.jpg
 // Foto galeri: images/galeri/<kategori>/1.jpg, 2.jpg, 3.jpg ... (maksimal MAKS_FOTO per kategori)
 var KATEGORI = [
@@ -30,10 +30,10 @@ menu.addEventListener("click", function (e) {
 });
 
 // ===== Armada =====
-$("#fleet").innerHTML = ARMADA.map(function (n) {
-  var f = n.toLowerCase().replace(/ /g, "-");
+$("#fleet").innerHTML = ARMADA.map(function (a) {
+  var n = a[0], f = n.toLowerCase().replace(/ /g, "-");
   return '<div class="unit"><div class="ph">' + n.charAt(0) +
-    '<img src="images/armada/' + f + '.jpg" alt="' + n + '" loading="lazy" onerror="this.remove()"></div><span>' + n + "</span></div>";
+    '<img src="images/armada/' + f + '.jpg" alt="' + n + '" loading="lazy" onerror="this.remove()"></div><span>' + n + ' <small>(' + a[1] + ')</small></span></div>';
 }).join("");
 
 // ===== Galeri =====
