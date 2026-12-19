@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumber Rejeki Tour &amp; Travel | Travel, Charter, Wisata, Tiket di Trenggalek</title>
+<meta name="description" content="Sumber Rejeki Tour &amp; Travel (SR Trans) di Trenggalek: travel Surabaya dan Malang, sewa kendaraan, paket kilat, wisata, tiket pesawat dan kapal.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="#atas" class="brand"><img src="images/logo.png" alt="Logo Sumber Rejeki Tour &amp; Travel"></a>
+  <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#layanan">Layanan</a>
+    <a href="#armada">Armada</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+    <a href="#pesan" class="btn small">Pesan</a>
+  </nav>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Dari Trenggalek ke Surabaya, Malang, hingga Bali</h1>
+      <p>Travel harian, sewa kendaraan, paket kilat, wisata, dan tiket pesawat atau kapal. Satu tempat untuk semua perjalanan Anda.</p>
+      <div class="actions">
+        <a href="#pesan" class="btn">Pesan sekarang</a>
+        <a href="#layanan" class="btn ghost">Lihat layanan</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="images/hero.jpg" alt="Garasi Sumber Rejeki di Desa Nglongsor dengan armada Innova, Hiace, dan Elf"></div>
+  </section>
+
+  <section id="layanan" class="sec">
+    <h2>Layanan kami</h2>
+    <div class="grid cards">
+      <article class="card"><h3>Charter</h3><p>Sewa satu kendaraan untuk keluarga atau rombongan, dari Avanza sampai Big Bus. Tujuan Anda yang menentukan.</p><a href="#pesan" data-layanan="Charter">Tanya layanan ini</a></article>
+      <article class="card"><h3>Travel</h3><p>Trenggalek–Surabaya–Juanda setiap hari, dan Trenggalek–Malang pulang pergi. Harga per kursi.</p><a href="#pesan" data-layanan="Travel">Tanya layanan ini</a></article>
+      <article class="card"><h3>Paket Kilat</h3><p>Paket dijemput dari rumah dan diantar ke pelabuhan Surabaya untuk tujuan Kalimantan.</p><a href="#pesan" data-layanan="Paket Kilat">Tanya layanan ini</a></article>
+      <article class="card"><h3>Wisata</h3><p>Tour Jawa–Bali, ziarah wali, study banding, serta perjalanan dinas dan keluarga.</p><a href="#pesan" data-layanan="Wisata">Tanya layanan ini</a></article>
+      <article class="card"><h3>Tiket</h3><p>Pesawat Garuda Indonesia, Lion Air, Citilink, Air Asia. Kapal PELNI, Dobon Solo, Gunung Dempo, Dharma Laut Utama.</p><a href="#pesan" data-layanan="Tiket">Tanya layanan ini</a></article>
+    </div>
+  </section>
+
+  <section id="armada" class="sec tint">
+    <h2>Armada</h2>
+    <p class="lead">Dari mobil keluarga sampai bus besar, semuanya bersih dan dirawat.</p>
+    <div class="grid fleet" id="fleet"></div>
+  </section>
+
+  <section id="galeri" class="sec">
+    <h2>Galeri pelayanan</h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="gallery" id="gallery"></div>
+    <p class="empty" id="empty" hidden>Foto untuk kategori ini segera hadir.</p>
+  </section>
+
+  <section class="sec tint">
+    <h2>Kenapa memilih kami</h2>
+    <div class="grid why">
+      <div><h3>Nyaman</h3><p>Kendaraan bersih dan terawat, supaya perjalanan panjang tetap enak.</p></div>
+      <div><h3>Aman</h3><p>Perjalanan dijalankan dengan mengutamakan keselamatan penumpang.</p></div>
+      <div><h3>Sopir berpengalaman</h3><p>Sopir kami hafal rute dan melayani dengan ramah.</p></div>
+    </div>
+  </section>
+
+  <section id="pesan" class="sec book">
+    <div>
+      <h2>Pesan atau tanya dulu</h2>
+      <p class="lead">Isi tiga kolom ini. Detail seperti tanggal dan jumlah penumpang kita bahas lewat WhatsApp.</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="nama">Nama lengkap</label>
+      <input id="nama" autocomplete="name" required>
+      <label for="layanan-pilih">Jenis layanan</label>
+      <select id="layanan-pilih" required>
+        <option value="">Pilih layanan</option>
+        <option>Charter</option><option>Travel</option><option>Paket Kilat</option><option>Wisata</option><option>Tiket</option>
+      </select>
+      <label for="catatan">Catatan (opsional)</label>
+      <textarea id="catatan" rows="3"></textarea>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit">Kirim lewat WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer id="kontak" class="foot">
+  <div>
+    <img src="images/logo.png" alt="" class="foot-logo">
+    <p>RT 22 RW 06, Desa Nglongsor, Kec. Tugu, Kab. Trenggalek</p>
+  </div>
+  <div>
+    <h3>Info dan pemesanan</h3>
+    <p><a href="https://wa.me/6281333877377">081 333 877 377</a><br><a href="https://wa.me/6281259478255">081 259 478 255</a></p>
+  </div>
+  <div>
+    <h3>Media sosial</h3>
+    <!-- Ganti span Instagram dan Facebook dengan link profil asli: <a href="https://www.instagram.com/NAMA_AKUN">... -->
+    <p>Instagram: <span>sumberrejekitour&amp;travel</span><br>Facebook: <span>sumberrejekitour&amp;travel</span><br>TikTok: <a href="https://www.tiktok.com/@srtranss">@srtranss</a></p>
+  </div>
+</footer>
+<p class="copy">© 2026 Sumber Rejeki Tour &amp; Travel</p>
+
+<a class="wa" href="https://wa.me/6281333877377?text=Halo%20admin%20SR%2C%20saya%20ingin%20info%20lebih%20lanjut." aria-label="Chat WhatsApp">WhatsApp</a>
+<dialog id="lb"><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>
