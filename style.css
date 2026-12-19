@@ -95,3 +95,32 @@ form .btn{margin-top:.8rem}
 }
 @media(min-width:1100px){.gallery{grid-template-columns:repeat(4,1fr)}.sec,.foot,.hero-text{padding-left:max(2.5rem,calc((100vw - 1100px)/2));padding-right:max(2.5rem,calc((100vw - 1100px)/2))}.hero-text{padding-right:2.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Revisi 19 Des ===== */
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand img{height:44px}
+.brand span{font:700 .78rem/1.15 var(--fh);color:var(--navy);letter-spacing:.02em}
+.hero h1{font-size:clamp(1.9rem,6.2vw,3.1rem);letter-spacing:.01em}
+.card b{color:var(--navy)}
+.why{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.testi{columns:2 150px;column-gap:.7rem;margin-top:1rem}
+.testi img{width:100%;height:auto;display:block;margin-bottom:.7rem;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+@media(min-width:760px){.testi{columns:3}}
+.foot{display:grid;gap:2rem;padding:2.8rem 1.2rem;background:var(--navy);color:#e8ebf7;border-top:6px solid var(--red)}
+.foot h2{color:#fff;font-size:1.4rem;margin-bottom:1rem}
+.foot p{color:#c4c9e2}
+.foot-brand strong{display:block;font:700 1.15rem var(--fh);color:#fff;margin:.8rem 0 .4rem}
+.chip{display:inline-block;background:#fff;border-radius:10px;padding:.4rem .7rem}
+.chip img{height:52px;width:auto}
+.contact{list-style:none;padding:0;display:grid;gap:.5rem}
+.contact a{display:flex;gap:.8rem;align-items:flex-start;color:#fff;text-decoration:none;padding:.7rem .8rem;border-radius:10px;background:rgba(255,255,255,.08)}
+.contact a:hover{background:rgba(255,255,255,.16)}
+.contact svg{flex:none;width:24px;height:24px;fill:currentColor}
+.contact small{display:block;color:#aab1d4;font-size:.8rem}
+.social{display:flex;gap:.6rem;margin-top:1.2rem}
+.social a{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center}
+.social a:hover{background:var(--red);color:#fff}
+.social svg{width:24px;height:24px;fill:currentColor}
+.copy{background:#0f1847;color:#aab1d4}
+@media(min-width:760px){.foot{grid-template-columns:1fr 1.3fr;gap:3rem;padding:3.5rem 2.5rem}}
+@media(min-width:1100px){.foot{padding-left:max(2.5rem,calc((100vw - 1100px)/2));padding-right:max(2.5rem,calc((100vw - 1100px)/2))}}

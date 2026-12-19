@@ -93,3 +93,20 @@ $("#form").addEventListener("submit", function (e) {
   if (c) teks += "\nCatatan: " + c;
   window.open("https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
 });
+
+// ===== Testimoni: simpan foto di images/testimoni/1.jpg, 2.jpg, ... (maksimal 20) =====
+var testi = $("#testi"), tEmpty = $("#testi-empty");
+function refreshTesti() { tEmpty.hidden = !!testi.querySelector("img"); }
+for (var t = 1; t <= 20; t++) {
+  var ti = new Image();
+  ti.src = "images/testimoni/" + t + ".jpg";
+  ti.alt = "Testimoni pelanggan";
+  ti.loading = "lazy";
+  ti.onerror = function () { this.remove(); refreshTesti(); };
+  ti.onload = refreshTesti;
+  testi.appendChild(ti);
+}
+testi.addEventListener("click", function (e) {
+  if (e.target.tagName !== "IMG") return;
+  lb.querySelector("img").src = e.target.src; lb.querySelector("img").alt = e.target.alt; lb.showModal();
+});
