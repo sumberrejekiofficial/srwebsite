@@ -1,13 +1,15 @@
 // ===== Pengaturan (ubah di sini) =====
 var WA_ADMIN = "6281333877377";
-var ARMADA = [["Avanza", "5 seat"], ["Innova", "7 seat"], ["Hiace", "14 seat"], ["Elf", "15/19/22 seat"], ["Medium Bus", "33/35 seat"], ["Big Bus", "50/60 seat"]];
+var ARMADA = [["Avanza", "5 seat"], ["Innova", "7 seat"], ["Hiace", "14 seat"], ["Elf", "15 seat"], ["Medium Bus", "33/35 seat"], ["Big Bus", "50/60 seat"]];
 // Nama file foto armada: images/armada/avanza.jpg, innova.jpg, hiace.jpg, elf.jpg, medium-bus.jpg, big-bus.jpg
 // Foto galeri: images/galeri/<kategori>/1.jpg, 2.jpg, 3.jpg ... (maksimal MAKS_FOTO per kategori)
 var KATEGORI = [
   ["charter", "Charter"], ["travel", "Travel"], ["paket-kilat", "Paket Kilat"],
-  ["wisata", "Wisata"], ["tiket", "Tiket"], ["tempo-dulu", "Tempo Dulu"], ["lain-lain", "Lain-lain"]
+  ["wisata", "Wisata"], ["tiket", "Tiket"],
+  ["tempo-dulu", "Tempo Dulu"], ["lain-lain", "Lain-lain"]
 ];
 var MAKS_FOTO = 12;
+var LANGKAH = 8; // jumlah foto yang dibuka setiap kali tombol "Lihat foto lainnya" ditekan
 var CONTOH = {
   "": "Tulis kebutuhan Anda, misalnya tujuan, tanggal, dan jumlah penumpang",
   "Charter": "Contoh: elf acara pernikahan berangkat 25 Desember",
@@ -37,10 +39,16 @@ $("#fleet").innerHTML = ARMADA.map(function (a) {
 }).join("");
 
 // ===== Galeri =====
-var gallery = $("#gallery"), tabs = $("#tabs"), empty = $("#empty"), aktif = "semua";
+var gallery = $("#gallery"), tabs = $("#tabs"), empty = $("#empty"), more = $("#more"), aktif = "semua", tampil = LANGKAH;
 function refreshEmpty() {
-  var ada = gallery.querySelector("img:not([hidden])");
-  empty.hidden = !!ada;
+  var cocok = 0;
+  gallery.querySelectorAll("img").forEach(function (im) {
+    var ok = aktif === "semua" || im.dataset.k === aktif;
+    if (ok) cocok++;
+    im.hidden = !(ok && cocok <= tampil);
+  });
+  empty.hidden = cocok > 0;
+  more.hidden = cocok <= tampil;
 }
 KATEGORI.forEach(function (k) {
   for (var i = 1; i <= MAKS_FOTO; i++) {
@@ -49,22 +57,21 @@ KATEGORI.forEach(function (k) {
     im.alt = "Foto pelayanan " + k[1];
     im.loading = "lazy";
     im.dataset.k = k[0];
-    im.hidden = aktif !== "semua" && aktif !== k[0];
     im.onerror = function () { this.remove(); refreshEmpty(); };
-    im.onload = refreshEmpty;
     gallery.appendChild(im);
   }
 });
+refreshEmpty();
 tabs.innerHTML = [["semua", "Semua"]].concat(KATEGORI).map(function (k) {
   return '<button role="tab" data-k="' + k[0] + '" aria-selected="' + (k[0] === aktif) + '">' + k[1] + "</button>";
 }).join("");
 tabs.addEventListener("click", function (e) {
   var b = e.target.closest("button"); if (!b) return;
-  aktif = b.dataset.k;
+  aktif = b.dataset.k; tampil = LANGKAH;
   tabs.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
-  gallery.querySelectorAll("img").forEach(function (im) { im.hidden = aktif !== "semua" && im.dataset.k !== aktif; });
   refreshEmpty();
 });
+more.addEventListener("click", function () { tampil += LANGKAH; refreshEmpty(); });
 var lb = $("#lb");
 gallery.addEventListener("click", function (e) {
   if (e.target.tagName !== "IMG") return;
