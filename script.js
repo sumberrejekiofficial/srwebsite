@@ -1,6 +1,6 @@
 // ===== Pengaturan (ubah di sini) =====
 var WA_ADMIN = "6281333877377";
-var ARMADA = [["Avanza", "5 seat"], ["Innova", "7 seat"], ["Hiace", "14 seat"], ["Elf", "15 seat"], ["Medium Bus", "33/35 seat"], ["Big Bus", "50/60 seat"]];
+var ARMADA = [["Avanza", "5 seat"], ["Innova", "7 seat"], ["Hiace", "14 seat"], ["Elf", "15/19/22 seat"], ["Medium Bus", "33/35 seat"], ["Big Bus", "50/60 seat"]];
 // Nama file foto armada: images/armada/avanza.jpg, innova.jpg, hiace.jpg, elf.jpg, medium-bus.jpg, big-bus.jpg
 // Foto galeri: images/galeri/<kategori>/1.jpg, 2.jpg, 3.jpg ... (maksimal MAKS_FOTO per kategori)
 var KATEGORI = [
