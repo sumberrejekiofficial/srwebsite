@@ -5,7 +5,7 @@ var ARMADA = [["Avanza", "5 seat"], ["Innova", "7 seat"], ["Hiace", "14 seat"], 
 // Foto galeri: images/galeri/<kategori>/1.jpg, 2.jpg, 3.jpg ... (maksimal MAKS_FOTO per kategori)
 var KATEGORI = [
   ["charter", "Charter"], ["travel", "Travel"], ["paket-kilat", "Paket Kilat"],
-  ["wisata", "Wisata"], ["tiket", "Tiket"]
+  ["wisata", "Wisata"], ["tiket", "Tiket"], ["tempo-dulu", "Tempo Dulu"], ["lain-lain", "Lain-lain"]
 ];
 var MAKS_FOTO = 12;
 var CONTOH = {
